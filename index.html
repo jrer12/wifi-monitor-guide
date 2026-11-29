@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi Health Monitor Guide</title>
+<meta name="description" content="Setup and screen guide for the Wi-Fi Health Monitor: how to connect it, what each reading means, and what to try when Wi-Fi is slow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, practical instructions for someone holding the device right now.
+   IDEA: the monitor's own screen — the blue panel, green "BLE: OFF" badge, traffic-light readings.
+   PICTURE: real photos of the device and the phone app, setup first.
+   COLOUR and TYPE: screen blue field, white page, green/amber/red only for health; Inter Tight + Inter.
+   LAYOUT: blue header band, numbered setup steps, then reference sections with a sticky section row. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#141821,#e8ecf4);--sub:light-dark(#566070,#a3adbd);
+  --line:light-dark(#e3e7ee,#243047);--card:light-dark(#f4f6fa,#121b2e);
+  --blue:#1546c8;--blue-deep:light-dark(#0d2f8f,#0a1f63);--ok:#1f9d55;--warn:#c98a00;--bad:#d64038;--okfill:#3ddc84}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+h3{font-size:19px;margin:0 0 4px}
+p{margin:0 0 12px}a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block;border-radius:14px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(32px,5vw,64px) 0}
+.lead{font-size:18px;color:var(--sub);max-width:62ch}
+header{background:linear-gradient(180deg,var(--blue-deep),var(--blue));color:#fff;padding:clamp(28px,5vw,56px) 0 clamp(28px,4vw,44px)}
+header h1{font-size:clamp(34px,5.2vw,52px)}
+header p{color:#dbe4ff;font-size:18px;max-width:58ch;margin-top:14px}
+.badge{display:inline-block;background:var(--okfill);color:#06331b;font:600 13px/1 "Inter Tight",sans-serif;padding:7px 11px;border-radius:7px;margin-bottom:16px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none}
+.btn.solid{background:#fff;color:var(--blue-deep)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.btn:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--okfill);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav a{flex:none;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{background:var(--card)}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.steps{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:14px;padding:16px 18px}
+.steps .n{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 20px "Inter Tight",sans-serif}
+.steps p{margin:0;color:var(--sub)}
+.note{border-left:4px solid var(--blue);background:var(--card);padding:14px 16px;border-radius:0 12px 12px 0;margin:18px 0}
+figure{margin:18px 0 8px}figcaption{color:var(--sub);font-size:14px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--sub);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+.meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0 4px;font-size:13px;font-weight:600;color:#fff;text-align:center}
+.meter span{padding:6px 4px;border-radius:6px}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+.reading{margin-bottom:22px}
+.reading h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.reading small{font:500 14px Inter,sans-serif;color:var(--sub)}
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--card)}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px;list-style-position:inside}
+details>div{padding:0 16px 14px;color:var(--sub)}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding:28px 0 40px}
+.stack td{white-space:normal}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:600;color:var(--ink)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">BLE: OFF</span>
+    <h1>Wi-Fi Health Monitor</h1>
+    <p>Set it up in about two minutes, then learn what each reading means and what to try when your Wi-Fi is slow.</p>
+    <div class="btns">
+      <a class="btn solid" href="#setup">Start setup</a>
+      <a class="btn ghost" href="Wi-Fi_Health_Monitor_Guide.pdf">Download the PDF guide</a>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#setup">Setup</a><a href="#screen">The screen</a><a href="#numbers">Good &amp; bad numbers</a>
+  <a href="#fixes">What to try</a><a href="#help">Troubleshooting</a><a href="#limits">Limits</a>
+</div></nav>
+
+<main>
+<section class="band" id="setup"><div class="wrap">
+  <h2>Setup</h2>
+  <p class="lead">You need the USB cable, your phone, and your Wi-Fi password. You only do this once; the monitor remembers your network.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><div><h3>Plug it in</h3><p>Use the included cable and any phone charger or computer. After a short start-up screen, the setup screen shows a device name (like PROV_CYD_RF_3FA2), a QR code, and an 8-digit setup code (POP). Every monitor has its own.</p></div></li>
+    <li><span class="n">2</span><div><h3>Install the free app</h3><p>Get <strong>ESP BLE Provisioning</strong> by Espressif from the App Store or Google Play. Turn on Bluetooth and allow the app's Bluetooth permission (and Location on Android).</p></div></li>
+    <li><span class="n">3</span><div><h3>Scan the QR code</h3><p>Tap <strong>Provision New Device</strong> and point the camera at the monitor's screen. No camera handy? Tap <strong>I don't have a QR code</strong>, pick the device name shown on the monitor, and type the setup code.</p></div></li>
+    <li><span class="n">4</span><div><h3>Pick your Wi-Fi</h3><p>Choose your network and enter its password. Only 2.4 GHz networks appear; if your router uses one name for both bands, it will be listed.</p></div></li>
+    <li><span class="n">5</span><div><h3>Wait for "Connected! BLE Disabled"</h3><p>The monitor shows your network and channel for two seconds, then starts monitoring on its own.</p></div></li>
+  </ol>
+  <figure><img src="img/setup-steps.jpg" width="1600" height="1200" loading="lazy" alt="The monitor's setup screen next to three phone screens: scanning the QR code, picking a Wi-Fi network, and the provisioning progress screen."><figcaption>Network names and setup codes are hidden in these pictures.</figcaption></figure>
+  <div class="note"><strong>Changing networks later:</strong> tap <strong>New Wi-Fi</strong>, then tap it again within 3 seconds. The monitor forgets the network and returns to setup.</div>
+</div></section>
+
+<section class="band" id="screen" style="background:var(--card)"><div class="wrap">
+  <h2>The screen</h2>
+  <p class="lead">Everything refreshes once a second. The monitor only listens: it never transmits while measuring, and it doesn't read or store anyone's data.</p>
+  <figure><img src="img/screen-tour.jpg" width="1600" height="1200" loading="lazy" alt="Labeled photo of the monitor's screen showing network name, channel, Bluetooth off badge, Retry Storm, Packets per second, Airtime, router signal, the 60-second chart, the light sensor, channel buttons and New Wi-Fi button."></figure>
+  <table class="stack">
+    <thead><tr><th>Reading</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Retry Storm</td><td>How often transmissions fail and get sent again. This is the health number, and the LED on the back matches its color.</td></tr>
+      <tr><td>Airtime</td><td>How much of each second the channel is in use. Slow or distant devices use a lot of airtime per packet.</td></tr>
+      <tr><td>Packets/sec</td><td>Every frame heard per second. Context for the other two, not good or bad on its own.</td></tr>
+      <tr><td>AP signal</td><td>Your router's signal strength where the monitor sits. Closer to 0 is stronger. "AP not heard" means no router frames that second.</td></tr>
+      <tr><td>Chart</td><td>The last 60 seconds: retries in yellow, airtime in blue. It tells a brief blip from an ongoing problem.</td></tr>
+      <tr><td>CH − / CH +</td><td>Step through channels 1–11 to check your neighbors. Off your router's channel, the top bar shows "CH 7 (AP:9)" in yellow.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band" id="numbers"><div class="wrap">
+  <h2>Good &amp; bad numbers</h2>
+  <p class="lead">Judge by what the chart does over a minute, not by one reading. A phone waking up or a big download can spike either line for a second or two.</p>
+  <div class="grid2">
+    <div>
+      <div class="reading"><h3>Retry Storm <small>built into the monitor</small></h3>
+        <div class="meter"><span class="ok">under 10%</span><span class="warn">10–25%</span><span class="bad">over 25%</span></div></div>
+      <div class="reading"><h3>Airtime <small>rule of thumb</small></h3>
+        <div class="meter"><span class="ok">under 30%</span><span class="warn">30–50%</span><span class="bad">over 50%</span></div>
+        <p style="color:var(--sub);font-size:15px">Over 70% means the channel is saturated.</p></div>
+      <div class="reading"><h3>Router signal <small>rule of thumb</small></h3>
+        <div class="meter"><span class="ok">−30 to −67 dBm</span><span class="warn">−67 to −75</span><span class="bad">below −75</span></div></div>
+    </div>
+    <figure style="margin:0"><img src="img/example-ch9.jpg" width="745" height="555" loading="lazy" alt="A healthy reading: Retry Storm 0.0 percent, 34 packets per second, Airtime 8.5 percent, router signal minus 39 dBm."><figcaption>A healthy, quiet channel: 0% retries, 8.5% airtime, a strong −39 dBm signal. The two short retry spikes are normal at low traffic, where a handful of resends makes a big percentage.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="fixes" style="background:var(--card)"><div class="wrap">
+  <h2>What to try</h2>
+  <p class="lead">The two main numbers point to different fixes. Match what you see to a row.</p>
+  <table class="stack">
+    <thead><tr><th>You see</th><th>Likely cause</th><th>What to try</th></tr></thead>
+    <tbody>
+      <tr><td>High airtime, low retries</td><td>A crowded channel that's still working: your devices or your neighbors'.</td><td>Check channels 1, 6 and 11 with CH ±, then move your router to the one with the lowest airtime.</td></tr>
+      <tr><td>Low airtime, high retries</td><td>Interference or a weak link, not congestion.</td><td>Look for microwaves, baby monitors, wireless cameras or Bluetooth gear near the router, or a device far from it.</td></tr>
+      <tr><td>Both high</td><td>A retry storm: resends filling the channel and causing more collisions.</td><td>Change channel first, then look for a struggling far-away device or an interference source.</td></tr>
+      <tr><td>Spikes at the same time daily</td><td>A scheduled source: a microwave at mealtimes, backups, cloud syncs.</td><td>Note the time, then switch suspects off one at a time while watching the chart.</td></tr>
+      <tr><td>Signal below −75 dBm</td><td>Too far from the router, or walls in the way.</td><td>Move the router, or add a mesh node or access point.</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2" style="margin-top:22px">
+    <div>
+      <h3>Pick the best channel</h3><p style="color:var(--sub)">Spend about 30 seconds each on channels 1, 6 and 11 and note the airtime. Lowest wins. Stick to those three because they don't overlap each other.</p>
+      <h3>Find dead spots</h3><p style="color:var(--sub)">Carry the monitor room to room. Where the signal drops below −75 dBm or retries climb, devices will struggle.</p>
+      <h3>Wi-Fi or internet?</h3><p style="color:var(--sub)">When things feel slow, glance at the LED. Green means your Wi-Fi is healthy and the slowdown is likely your provider.</p>
+    </div>
+    <figure style="margin:0"><img src="img/example-ch1.jpg" width="900" height="669" loading="lazy" alt="The monitor checking channel 1 while the router is on channel 9: 0.0 percent retries, 24 packets per second, 6.6 percent airtime."><figcaption>Checking a neighbor channel: the yellow "CH 1 (AP:9)" label is the reminder that this isn't your router's channel.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="help"><div class="wrap">
+  <h2>Troubleshooting</h2>
+  <details><summary>"Wrong Wi-Fi password"</summary><div>The monitor resets itself after a few seconds. Try again in the app; no need to unplug.</div></details>
+  <details><summary>"Network not found"</summary><div>The network may be 5 GHz only, or too far away. Move closer to the router, or use your router's 2.4 GHz network.</div></details>
+  <details><summary>The app can't find the monitor</summary><div>Check that Bluetooth and Location are on, stay within a few feet, then unplug the monitor and plug it back in.</div></details>
+  <details><summary>The router changed or moved</summary><div>If the monitor can't join its saved network, after 20 seconds it offers "Tap screen to set up a new Wi-Fi."</div></details>
+  <details><summary>Taps land in the wrong place</summary><div>Unplug the monitor, then hold a finger on the screen while you plug it back in. After 2 seconds it starts touch setup: tap the center of each of the 5 targets with a fingernail or stylus. Your Wi-Fi settings are kept.</div></details>
+  <details><summary>The screen is too dim or too bright</summary><div>Brightness follows the light sensor on the front of the case. Keep it uncovered; the screen brightens in a lit room and dims in a dark one.</div></details>
+</div></section>
+
+<section class="band" id="limits" style="background:var(--card)"><div class="wrap">
+  <h2>Limits</h2>
+  <ul style="padding-left:20px;margin:0;max-width:70ch">
+    <li><strong>2.4 GHz only.</strong> It can't see 5 GHz or 6 GHz traffic, so a dual-band router's 5 GHz side is invisible to it.</li>
+    <li><strong>Airtime is an estimate</strong> from the frames it can decode. Non-Wi-Fi noise, like a microwave, shows up as extra retries rather than airtime.</li>
+    <li><strong>It measures where it sits.</strong> A device two rooms away may see different conditions.</li>
+    <li><strong>One channel at a time.</strong> Each channel switch clears the chart.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Questions? Message the shop through your Etsy order page. Prefer paper? <a href="Wi-Fi_Health_Monitor_Guide.pdf">Download the PDF guide</a>.</p>
+</div></footer>
+
+</body>
+</html>
